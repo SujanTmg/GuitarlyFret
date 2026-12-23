@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuitarlyFret </title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="site-header">
+        <a class="logo" href="index.html">
+            <!-- logo -->
+            <img src="images/flogo.png" alt="" onerror="this.remove()">
+            Guitarly<span>Fret</span>
+        </a>
+
+        <!--Navigations -->
+        <nav class="site-nav" aria-label="Main">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a class="button button-green" href="login.html">Login</a>
+        </nav>
+
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Your guitar journey <span>starts here.</span></h1>
+                <p>Learn essential guitar skills and music theory through interactive, game-style lessons made for beginners.</p>
+                <a class="button button-orange" href="login.html">Start Learning</a>
+            </div>
+            <img class="hero-image" src="images/aiChords.png" alt="Acoustic guitar beside a chord chart">
+        </section>
+
+        <section class="section section-green">
+            <h2>How it works</h2>
+            <div class="card-grid">
+                <article class="card"><span class="icon" aria-hidden="true">🎵</span><h3>Learn</h3><p>Start with beginner guitar and music theory lessons.</p></article>
+                <article class="card"><span class="icon" aria-hidden="true">🎸</span><h3>Practice</h3><p>Try what you learned with exercises and quizzes.</p></article>
+                <article class="card"><span class="icon" aria-hidden="true">⭐</span><h3>Earn XP</h3><p>Gain experience points for each lesson you complete.</p></article>
+                <article class="card"><span class="icon" aria-hidden="true">🔓</span><h3>Unlock</h3><p>Progress through the path and open new material.</p></article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>A beginner-friendly learning path</h2>
+            <p>A preview of what you'll unlock after creating an account.</p>
+            <ol class="path">
+                <li class="level available"><span class="node" aria-hidden="true">🎵</span><div><h3>Level 1: Introduction to Guitar</h3><p>Available</p></div></li>
+                <li class="level"><span class="node" aria-hidden="true">🔒</span><div><h3>Level 2: Basic Guitar Chords</h3><p>Locked</p></div></li>
+                <li class="level"><span class="node" aria-hidden="true">🔒</span><div><h3>Level 3: Strumming Patterns</h3><p>Locked</p></div></li>
+                <li class="level"><span class="node" aria-hidden="true">🔒</span><div><h3>Level 4: Essential Music Theory</h3><p>Locked</p></div></li>
+            </ol>
+        </section>
+
+        <section class="section cta">
+            <h2>Ready to play your first chord?</h2>
+            <p>Create your account and begin at Level 1.</p>
+            <a class="button button-orange" href="login.html">Get Started</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="logo">Guitarly<span>Fret</span></p>
+        <nav aria-label="Footer">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </nav>
+        <p>&copy; 2026 GuitarlyFret</p>
+    </footer>
+
+</body>
+</html>
