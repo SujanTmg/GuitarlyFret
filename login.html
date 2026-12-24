@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GuitarlyFret</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+    <script src="js/login.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="site-header">
+        <a class="logo" href="index.html">
+            <!-- Add your pick logo as images/logo.png. Until then it hides itself. -->
+            <img src="images/flogo.png" alt="" onerror="this.remove()">
+            Guitarly<span>Fret</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a class="button button-green" href="login.html" aria-current="page">Login</a>
+        </nav>
+    </header>
+
+    <main class="auth">
+        <section class="auth-visual">
+            <img src="images/iguitarC.png" alt="Acoustic guitar in a sunny room">
+            <p>Every great guitarist starts somewhere.</p>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-tabs">
+                <button type="button" id="login-tab" aria-pressed="true">Log in</button>
+                <button type="button" id="signup-tab" aria-pressed="false">Create account</button>
+            </div>
+
+            <h1 id="auth-title">Welcome Back!</h1>
+            <p id="auth-subtitle">Continue your guitar learning journey.</p>
+
+            <!-- Inputs have no "name", so nothing is ever sent anywhere -->
+            <form id="auth-form">
+                <label for="email">Email</label>
+                <input type="email" id="email" autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" autocomplete="current-password" required>
+
+                <div id="confirm-field" hidden>
+                    <label for="confirm">Confirm password</label>
+                    <input type="password" id="confirm" autocomplete="new-password" required disabled>
+                </div>
+
+                <button type="submit" class="button button-orange" id="submit-button">Log in</button>
+                <p id="form-message" role="status"></p>
+            </form>
+
+            <p><span id="switch-text">Don't have an account?</span>
+                <button type="button" class="link-button" id="switch-button">Create one</button></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="logo">Guitarly<span>Fret</span></p>
+        <nav aria-label="Footer">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </nav>
+        <p>&copy; 2026 GuitarlyFret</p>
+    </footer>
+
+</body>
+</html>
