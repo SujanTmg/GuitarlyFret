@@ -29,12 +29,27 @@ loginTab.addEventListener("click", () => setMode(false));
 signupTab.addEventListener("click", () => setMode(true));
 document.getElementById("switch-button").addEventListener("click", () => setMode(!isSignup));
 
+// form.addEventListener("submit", (event) => {
+//     event.preventDefault(); // stay on the page
+
+//     if (isSignup && passwordInput.value !== confirmInput.value) {
+//         message.textContent = "Passwords don't match.";
+//         return;
+//     }
+//     message.textContent = "Accounts aren't available yet. Check back soon!";
+// });
+
 form.addEventListener("submit", (event) => {
-    event.preventDefault(); // stay on the page
+    event.preventDefault();
 
     if (isSignup && passwordInput.value !== confirmInput.value) {
         message.textContent = "Passwords don't match.";
         return;
     }
-    message.textContent = "Accounts aren't available yet. Check back soon!";
+
+    if (!isSignup) {
+        window.location.href = "dashboard.html";
+    } else {
+        message.textContent = "Accounts aren't available yet. Check back soon!";
+    }
 });

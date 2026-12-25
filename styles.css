@@ -186,3 +186,131 @@ a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
     .auth-visual { height: 260px; }
     .auth-panel { padding: 1.5rem; }
 }
+
+
+/* dashboard */
+/* Dashboard colors. --green (forest) and --orange come from styles.css */
+.dashboard {
+    --mid-green: #4f7a45;
+    --sage: #dfe8c8;
+    --pale-sage: #eef3df;
+    --cream: #fdf4e6;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 100vh;
+    background: var(--cream);
+}
+
+.sidebar { padding: 1.5rem 1rem; background: var(--pale-sage); border-right: 2px solid var(--sage); }
+.sidebar .logo { font-size: 1.35rem; margin-bottom: 2rem; }
+.sidebar nav { display: flex; flex-direction: column; gap: 0.5rem; font-weight: 700; }
+.sidebar nav > * { padding: 0.75rem 1rem; border-radius: 14px; }
+.sidebar [aria-current="page"] { background: var(--green); color: white; }
+.soon { color: #56604f; background: rgba(255, 255, 255, 0.6); }
+
+/* The column stacks the content and the waves, so waves never cover anything */
+.dash-column { display: flex; flex-direction: column; min-width: 0; }
+.dash-main { flex: 1 0 auto; width: 100%; max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.dash-main h1, .dash-main h2 { color: var(--green); }
+.dash-main h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+.welcome { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; border-radius: 20px; background: var(--sage); }
+.welcome-notes { margin-left: auto; font-size: 2.5rem; color: var(--mid-green); }
+.welcome-notes span { color: var(--orange); vertical-align: top; }
+.avatar { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; border: 3px solid var(--green); background: white; font-size: 1.5rem; }
+
+.dashboard .card { background: white; box-shadow: 0 6px 20px rgba(35, 65, 40, 0.12); }
+
+/* Progress */
+.dashboard .progress-card { margin-bottom: 2rem; background: var(--); border: 2px solid #c3d3a3; }
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin-bottom: 1rem; }
+.stats li { flex: 1 1 150px; display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; border-radius: 16px; background: white; }
+.stats strong { font-size: 1.5rem; line-height: 1.2; }
+.stat-icon { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-size: 1.6rem; }
+.gold { background: #fdecb5; }
+.green { background: var(--sage); }
+.orange { background: #fbdcc4; }
+.progress-card label { font-weight: 900; color: var(--green); }
+
+/* The progress element needs browser-specific rules to restyle it */
+progress { display: block; width: 100%; height: 24px; margin-top: 0.4rem; border: 3px solid var(--mid-green); border-radius: 999px; overflow: hidden; background: white; -webkit-appearance: none; appearance: none; }
+progress::-webkit-progress-bar { background: white; }
+progress::-webkit-progress-value { background: var(--mid-green); }
+progress::-moz-progress-bar { background: var(--mid-green); }
+
+/* Lessons */
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+.lesson { display: flex; flex-direction: column; gap: 0.6rem; border: 3px solid transparent; }
+.lesson-art { display: grid; place-items: center; height: 110px; border-radius: 14px; font-size: 3.25rem; }
+.status { font-weight: 900; color: var(--mid-green); }
+.lesson .button { margin-top: auto; border: 0; font-family: inherit; font-size: 1rem; font-weight: 900; cursor: pointer; }
+.dashboard .lesson.available { border: 4px solid var(--mid-green); box-shadow: 0 10px 26px rgba(35, 65, 40, 0.22); }
+.available .lesson-art { background: var(--mid-green); }
+
+.dashboard .lesson.locked { background: #eeefe6; border-color: #d5d9c8; box-shadow: none; }
+.locked .lesson-art { background: #d8dccd; filter: grayscale(1); }
+.locked .status { color: #55594f; }
+.locked .button { background: #d8dccd; color: #454940; cursor: not-allowed; transform: none; }
+
+/* Waves and music notes at the bottom */
+.wave-footer { display: flex; flex-direction: column; justify-content: space-between; height: 190px; background: url("dashboard-waves.svg") bottom / 100% 160px no-repeat; }
+.wave-notes { display: flex; justify-content: space-around; font-size: 2rem; color: var(--orange); }
+.wave-notes span:nth-child(even) { color: var(--mid-green); transform: translateY(14px) rotate(-12deg); }
+.wave-notes span:nth-child(3) { color: var(--green); transform: rotate(10deg); }
+.wave-footer p { text-align: center; padding: 0 1rem 1rem; font-weight: 700; color: var(--cream); }
+
+/* Phone and small tablet: the sidebar moves to the top */
+@media (max-width: 760px) {
+    .dashboard { display: block; }
+    .sidebar { padding: 1rem; }
+    .sidebar .logo { margin-bottom: 0.75rem; }
+    .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+    .welcome { flex-wrap: wrap; }
+    .welcome-notes { display: none; }
+    .avatar { margin-left: auto; }
+}
+
+/* Decorative guitar: fills the free space under the sidebar links */
+@media (min-width: 761px) {
+    .sidebar { display: flex; flex-direction: column; }
+    .sidebar::after {
+        content: "";
+        height: 420px;
+        margin-top: 1.5rem;
+        background: url("sidebar-guitar.svg") center top / contain no-repeat;
+        pointer-events: none;
+    }
+}
+
+
+/* Lessons page only. Sidebar, header, colors and waves come from dashboard.css */
+.lessons-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+
+.viewer { display: flex; flex-direction: column; gap: 0.6rem; }
+.viewer h3 { color: var(--green); margin-top: 0.5rem; }
+
+.thumbnail { position: relative; margin: 0; border-radius: 16px; overflow: hidden; }
+.thumbnail img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--orange); border: 4px solid white; color: white; font-size: 1.75rem; }
+.thumbnail figcaption { position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--green); color: white; font-size: 0.85rem; font-weight: 700; }
+
+.tag { align-self: flex-start; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--sage); color: var(--green); font-weight: 900; font-size: 0.9rem; }
+.goals { padding-left: 1.25rem; line-height: 1.7; }
+.complete { margin-top: 0.75rem; padding: 0.8rem 1.25rem; border: 3px dashed var(--mid-green); border-radius: 999px; background: var(--pale-sage); color: var(--green); font: 900 1rem 'Nunito', sans-serif; cursor: not-allowed; }
+.hint { text-align: center; font-size: 0.85rem; color: #55594f; }
+
+.path ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.level { border: 3px solid #d5d9c8; border-radius: 16px; background: #eeefe6; }
+/* The open lesson is a link, so the same row layout applies to it */
+.level.locked, .level a { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; row-gap: 0.4rem; padding: 0.9rem; color: inherit; text-decoration: none; }
+.level strong { display: block; }
+.number { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #d8dccd; font-weight: 900; }
+.badge { justify-self: start; font-size: 0.85rem; font-weight: 900; color: #454940; }
+
+.level.open { border-color: var(--mid-green); background: var(--pale-sage); box-shadow: 0 6px 16px rgba(35, 65, 40, 0.18); }
+.open .number { background: var(--green); color: white; }
+.open .badge { padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--orange); color: #1f241f; }
+
+@media (max-width: 1050px) {
+    .lessons-layout { grid-template-columns: minmax(0, 1fr); }
+}
