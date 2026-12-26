@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fretboard | GuitarlyFret</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="fretboard.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
+    <script src="fretboard.js" defer></script>
+</head>
+
+<body class="dashboard">
+
+    <aside class="sidebar">
+        <a class="logo" href="index.html">
+            <img src="images/flogo.png" alt="" onerror="this.remove()">
+            Guitarly<span>Fret</span>
+        </a>
+        <nav aria-label="Main">
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="lessons.html">▶️ Lessons</a>
+            <a href="fretboard.html" aria-current="page">🎸 Fretboard</a>
+            <a href="settings.html">⚙️ Settings</a>
+        </nav>
+    </aside>
+
+    <div class="dash-column">
+        <main class="dash-main">
+            <header class="welcome">
+                <div>
+                    <h1>Fretboard Challenge!</h1>
+                    <p>Find the note under the red dot.</p>
+                </div>
+                <span class="welcome-notes" aria-hidden="true">♫ <span>♪</span></span>
+                <button type="button" class="avatar" aria-label="Account (coming soon)" title="Account (coming soon)" disabled>👤</button>
+            </header>
+
+            <section class="card game" aria-labelledby="question">
+                <div class="scorebar">
+                    <p>✅ Score <strong id="score">0/0</strong> <strong id="percent">0%</strong></p>
+                    <p class="streak">🔥 <strong id="streak">0</strong> Streak</p>
+                    <button type="button" class="tool" id="reset">↺ Reset game</button>
+                </div>
+
+                <h2 id="question">What note is this?</h2>
+                <div class="audio-bar">
+                    <button type="button" class="tool" id="play">🔊 Play note</button>
+                    <label class="switch"><input type="checkbox" role="switch" id="autoplay"> Auto-play Note</label>
+                    <label class="switch"><input type="checkbox" role="switch" id="effects"> Sound Effects</label>
+                </div>
+
+                <!-- fretboard.js draws the guitar inside this SVG -->
+                <div class="board-scroll" id="board-scroll">
+                    <svg id="fretboard" viewBox="0 0 900 270" role="img"></svg>
+                </div>
+
+                <p id="feedback" role="status"></p>
+                <!-- fretboard.js adds the note buttons here -->
+                <div class="notes" id="notes"></div>
+            </section>
+        </main>
+
+        <footer class="wave-footer">
+            <div class="wave-notes" aria-hidden="true">
+                <span>♫</span><span>♪</span><span>♫</span><span>♪</span><span>♫</span>
+            </div>
+            <p>— Keep learning, keep playing! —</p>
+        </footer>
+    </div>
+
+</body>
+</html>

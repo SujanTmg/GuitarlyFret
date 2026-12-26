@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | GuitarlyFret</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
+    <script src="settings.js" defer></script>
+</head>
+
+<body class="dashboard">
+
+    <aside class="sidebar">
+        <a class="logo" href="index.html">
+            <img src="images/flogo.png" alt="" onerror="this.remove()">
+            Guitarly<span>Fret</span>
+        </a>
+        <nav aria-label="Main">
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="lessons.html">▶️ Lessons</a>
+            <a href="fretboard.html">🎸 Fretboard</a>
+            <a href="settings.html" aria-current="page">⚙️ Settings</a>
+        </nav>
+    </aside>
+
+    <div class="dash-column">
+        <main class="dash-main">
+            <header class="welcome">
+                <div>
+                    <h1>⚙️ Settings</h1>
+                    <p>Customize your learning experience.</p>
+                </div>
+                <span class="welcome-notes" aria-hidden="true">♫ <span>♪</span></span>
+                <button type="button" class="avatar" aria-label="Account (coming soon)" title="Account (coming soon)" disabled>👤</button>
+            </header>
+
+            <div class="settings-grid">
+                <section class="card">
+                    <h2>👤 Account</h2>
+                    <p>Username</p>
+                    <p class="username" id="username">Guitarist</p>
+                    <button type="button" class="pill" id="edit-button">✏️ Edit Username</button>
+
+                    <form id="username-form" hidden>
+                        <label for="username-input">New username</label>
+                        <input type="text" id="username-input" maxlength="20" required>
+                        <div class="row">
+                            <button type="submit" class="pill">Save</button>
+                            <button type="button" class="pill" id="cancel-button">Cancel</button>
+                        </div>
+                    </form>
+                    <p id="username-message" role="status"></p>
+                </section>
+
+                <section class="card">
+                    <h2>🎵 Learning preferences</h2>
+                    <label for="guitar">🎸 Preferred Guitar</label>
+                    <select id="guitar">
+                        <option>Acoustic</option>
+                    </select>
+                </section>
+
+                <section class="card">
+                    <h2>🎨 Appearance</h2>
+                    <fieldset class="themes">
+                        <legend>Theme</legend>
+                        <label><input type="radio" name="theme" value="light"><span>🌿 Light</span></label>
+                        <label><input type="radio" name="theme" value="dark"><span>🌙 Dark</span></label>
+                        <label><input type="radio" name="theme" value="auto"><span>☀️ Auto</span></label>
+                    </fieldset>
+                </section>
+
+                <section class="card">
+                    <h2>🚪 Log out</h2>
+                    <p>Sign out and return to the homepage.</p>
+                    <!-- A link for now. Real sign-out comes with authentication -->
+                    <a class="pill" href="index.html">Log Out</a>
+                </section>
+            </div>
+        </main>
+
+        <footer class="wave-footer">
+            <div class="wave-notes" aria-hidden="true">
+                <span>♫</span><span>♪</span><span>♫</span><span>♪</span><span>♫</span>
+            </div>
+            <p>— Keep learning, keep playing! —</p>
+        </footer>
+    </div>
+
+</body>
+</html>
