@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lessons | GuitarlyFret</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="dashboard.css">
-    <link rel="stylesheet" href="lessons.css">
-    <link rel="stylesheet" href="theme.css">
-    <script src="theme.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/lessons.css">
+    <script src="js/theme.js"></script>
+    <script src="js/lessons-data.js" defer></script>
+    <script src="js/progress.js" defer></script>
+    <script src="js/lessons.js" defer></script>
 </head>
 
 <body class="dashboard">
@@ -41,58 +43,41 @@
             <div class="lessons-layout">
                 <!-- CURRENT LESSON -->
                 <section class="card viewer" id="current-lesson" aria-labelledby="current-title">
-                    <!-- VIDEO THUMBNAIL: change src (or swap this whole figure for a <video>) -->
-                    <figure class="thumbnail">
-                        <img src="lesson-thumbnail.svg" alt="Illustration of an acoustic guitar">
-                        <span class="play" aria-hidden="true">▶</span>
-                        <figcaption>Video coming soon</figcaption>
-                    </figure>
 
-                    <!-- LESSON TEXT: edit the title and descriptions here -->
-                    <p class="tag">Lesson 1 · Beginner</p>
-                    <h2 id="current-title">G Chord</h2>
-                    <p>Play your first open chord, one of the most useful shapes on the guitar.</p>
+                <!-- <iframe
+                    class="video"
+                    id="video"
+                    title="Lesson video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe> -->
 
+                     <iframe
+                        id="video"
+                        class="video"
+                        title="Lesson video"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                     </iframe>
+
+                    <a id="youtube-link" target="_blank" rel="noopener">Video not loading? Watch on YouTube</a>
+
+                    <!-- Filled in from lessons-data.js -->
+                    <p class="tag" id="lesson-number"></p>
+                    <h2 id="current-title"></h2>
+                    <p id="description"></p>
                     <h3>💡 What you’ll learn</h3>
-                    <ul class="goals">
-                        <li>Low E string (thickest): 3rd fret, middle finger</li>
-                        <li>A string: 2nd fret, index finger</li>
-                        <li>High E string (thinnest): 3rd fret, ring finger</li>
-                        <li>Strum all six strings and check that each one rings</li>
-                    </ul>
-
-                    <!-- Placeholder: remove "disabled" once it does something -->
-                    <button type="button" class="complete" disabled>✓ Mark as Complete</button>
-                    <p class="hint">Saving progress is coming soon.</p>
+                    <ul class="goals" id="goals"></ul>
+                    <button type="button" class="complete" id="complete">✓ Mark as Complete</button>
+                    <p class="hint" id="message" role="status"></p>
                 </section>
 
                 <!-- LEARNING PATH -->
                 <section class="card path" aria-labelledby="path-title">
                     <h2 id="path-title">🏆 Learning path</h2>
-                    <ol>
-                        <li class="level open">
-                            <a href="#current-lesson">
-                                <span class="number">1</span>
-                                <span><strong>G Chord</strong> Your first open chord.</span>
-                                <span class="badge">▶ Available</span>
-                            </a>
-                        </li>
-                        <li class="level locked">
-                            <span class="number">2</span>
-                            <span><strong>C Chord</strong> Complete Lesson 1 to unlock.</span>
-                            <span class="badge">🔒 Locked</span>
-                        </li>
-                        <li class="level locked">
-                            <span class="number">3</span>
-                            <span><strong>D Chord</strong> Complete Lesson 2 to unlock.</span>
-                            <span class="badge">🔒 Locked</span>
-                        </li>
-                        <li class="level locked">
-                            <span class="number">4</span>
-                            <span><strong>Basic Strumming</strong> Four downstrokes: ↓ ↓ ↓ ↓. Complete Lesson 3 to unlock.</span>
-                            <span class="badge">🔒 Locked</span>
-                        </li>
-                    </ol>
+                    <ol id="path-list"></ol>
+                    <button type="button" class="reset" id="reset-progress">↺ Reset progress (testing)</button>
                 </section>
             </div>
         </main>

@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | GuitarlyFret</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="dashboard.css">
-    <script src="dashboard.js" defer></script>
-    <link rel="stylesheet" href="theme.css">
-    <script src="theme.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/lessons-data.js" defer></script>
+    <script src="js/progress.js" defer></script>
+    <script src="js/dashboard-progress.js" defer></script>
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/theme.js"></script>
 </head>
 
 <body class="dashboard">
@@ -33,7 +35,7 @@
             <header class="welcome">
                 <div>
                     <h1>Welcome, Guitarist!</h1>
-                    <p>Your first lesson is ready when you are.</p>
+                    <p id="welcome-text">Your first lesson is ready when you are.</p>
                 </div>
                 <span class="welcome-notes" aria-hidden="true">♫ <span>♪</span></span>
                 <a class="avatar" href="settings.html" aria-label="Account settings" title="Account settings">👤</a>
@@ -42,11 +44,11 @@
             <section class="card progress-card" aria-labelledby="progress-title">
                 <h2 id="progress-title">Your progress</h2>
                 <ul class="stats">
-                    <li><span class="stat-icon gold" aria-hidden="true">⭐</span><strong>0</strong> Total XP</li>
-                    <li><span class="stat-icon green" aria-hidden="true">📶</span><strong>1</strong> Level</li>
-                    <li><span class="stat-icon orange" aria-hidden="true">🎯</span><strong>0%</strong> Overall progress</li>
+                    <li><span class="stat-icon gold" aria-hidden="true">⭐</span><strong id="xp">0</strong> Total XP</li>
+                    <li><span class="stat-icon green" aria-hidden="true">📶</span><strong id="level">1</strong> Level</li>
+                    <li><span class="stat-icon orange" aria-hidden="true">🎯</span><strong id="overall">0%</strong> Overall progress</li>
                 </ul>
-                <label for="level-bar">0 / 100 XP to Level 2</label>
+                <label for="level-bar" id="level-label">0 / 100 XP to Level 2</label>
                 <progress id="level-bar" value="0" max="100"></progress>
             </section>
 
