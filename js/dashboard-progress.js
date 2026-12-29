@@ -1,13 +1,16 @@
 function showDashboard() {
     const completed = getCompleted();
-    const xp = completed * XP_PER_LESSON;
-    const level = Math.floor(xp / 100) + 1;
+    const { xp, level, currentLesson } = buildProgress(completed);
     const set = (id, text) => (document.getElementById(id).textContent = text);
 
     set("xp", xp);
     set("level", level);
+    set("completed", `${completed} / ${LESSONS.length}`);
+    set("current-lesson-text", currentLesson
+        ? `Current lesson: Lesson ${currentLesson}, ${LESSONS[currentLesson - 1].title}`
+        : "🎉 You completed all lessons! Review any of them below.");
     set("overall", Math.round(completed / LESSONS.length * 100) + "%");
-    set("level-label", `${xp % 100} / 100 XP to Level ${level + 1}`);
+    set("level-label", `${xp % 100} / 100 XP · ${100 - xp % 100} XP to reach Level ${level + 1}`);
     document.getElementById("level-bar").value = xp % 100;
     set("welcome-text", completed === 0 ? "Your first lesson is ready when you are."
         : completed === LESSONS.length ? "All lessons complete. Great work!"

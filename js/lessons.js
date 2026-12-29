@@ -4,7 +4,11 @@ const BADGES = { done: "✓ Completed", open: "▶ Available", locked: "🔒 Loc
 // Which lesson to show: the one in the link (?lesson=2), otherwise the newest unlocked one
 const newest = () => Math.min(getCompleted(), LESSONS.length - 1);
 let selected = Number(new URLSearchParams(location.search).get("lesson")) - 1;
-if (!LESSONS[selected] || lessonState(selected) === "locked") selected = newest();
+// A locked lesson typed into the address bar is replaced with the newest unlocked one
+if (!LESSONS[selected] || lessonState(selected) === "locked") {
+    if (LESSONS[selected]) $("message").textContent = `Lesson ${selected + 1} is still locked.`;
+    selected = newest();
+}
 
 function showLesson() {
     const lesson = LESSONS[selected];

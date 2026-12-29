@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | GuitarlyFret</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
-    <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/styles.css">
     <script src="js/lessons-data.js" defer></script>
     <script src="js/progress.js" defer></script>
     <script src="js/dashboard-progress.js" defer></script>
@@ -47,9 +47,11 @@
                     <li><span class="stat-icon gold" aria-hidden="true">⭐</span><strong id="xp">0</strong> Total XP</li>
                     <li><span class="stat-icon green" aria-hidden="true">📶</span><strong id="level">1</strong> Level</li>
                     <li><span class="stat-icon orange" aria-hidden="true">🎯</span><strong id="overall">0%</strong> Overall progress</li>
+                    <li><span class="stat-icon gold" aria-hidden="true">✅</span><strong id="completed">0 / 4</strong> Lessons completed</li>
                 </ul>
                 <label for="level-bar" id="level-label">0 / 100 XP to Level 2</label>
                 <progress id="level-bar" value="0" max="100"></progress>
+                <p id="current-lesson-text"></p>
             </section>
 
             <section aria-labelledby="lessons-title">
