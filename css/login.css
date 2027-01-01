@@ -1,0 +1,39 @@
+/* login in */
+
+.auth {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    min-height: 650px;
+}
+.auth-visual {
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-visual img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.auth-visual p { position: absolute; bottom: 0; width: 100%; padding: 1rem; background: rgba(35, 65, 40, 0.9); color: white; font-weight: 900; text-align: center; }
+
+.auth-panel { padding: 2.5rem; text-align: center; }
+.auth-tabs { display: flex; padding: 4px; margin-bottom: 1.5rem; background: var(--light-green); border-radius: 999px; }
+.auth-tabs button { flex: 1; padding: 0.6rem; border: 0; border-radius: 999px; background: none; font: inherit; font-weight: 700; color: var(--charcoal); cursor: pointer; }
+.auth-tabs button[aria-pressed="true"] { background: var(--green); color: white; }
+
+#auth-form { text-align: left; margin: 1.5rem 0 1rem; }
+#auth-form label { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+#auth-form input { width: 100%; padding: 0.8rem 1rem; margin-bottom: 1rem; border: 2px solid #d8d2c6; border-radius: 12px; font: inherit; }
+#auth-form input:focus { border-color: var(--green); }
+#submit-button { width: 100%; border: 0; font-family: inherit; cursor: pointer; margin-top: 0.5rem; }
+#form-message { margin-top: 1rem; font-weight: 700; text-align: center; }
+.link-button { border: 0; background: none; font: inherit; font-weight: 700; color: var(--green); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 800px) {
+    .auth { grid-template-columns: 1fr; margin: 1rem 5% 2rem; }
+    .auth-visual { height: 260px; }
+    .auth-panel { padding: 1.5rem; }
+}

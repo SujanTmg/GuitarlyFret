@@ -9,9 +9,18 @@
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/setting.css">
     <link rel="stylesheet" href="css/lessons.css">
+    <link rel="stylesheet" href="css/change-password.css">
     <link rel="icon" type="image/x-icon" href="images/favicon.png">
     <script src="js/theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/auth-guard.js"></script>
     <script src="js/settings.js" defer></script>
+    <script src="js/change-password.js" defer></script>
+
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
+
 </head>
 
 <body class="dashboard">
@@ -37,8 +46,7 @@
                     <p>Customize your learning experience.</p>
                 </div>
                 <span class="welcome-notes" aria-hidden="true">♫ <span>♪</span></span>
-                <a class="avatar" href="settings.html" aria-label="Account settings" title="Account settings">👤</a>
-                <!-- <button type="button" class="avatar" aria-label="Account (coming soon)" title="Account (coming soon)" disabled>👤</button> -->
+                <button type="button" class="avatar" aria-label="Account (coming soon)" title="Account (coming soon)" disabled>👤</button>
             </header>
 
             <div class="settings-grid">
@@ -78,10 +86,25 @@
                 </section>
 
                 <section class="card">
+                    <h2>🔒 Change Password</h2>
+                    <form id="password-change-form">
+                        <label for="cp-current">Current Password</label>
+                        <input type="password" id="cp-current" autocomplete="current-password" required>
+                        <label for="cp-new">New Password</label>
+                        <input type="password" id="cp-new" autocomplete="new-password" minlength="6" required>
+                        <label for="cp-confirm">Confirm New Password</label>
+                        <input type="password" id="cp-confirm" autocomplete="new-password" minlength="6" required>
+                        <label class="show-passwords"><input type="checkbox" id="cp-show"> Show passwords</label>
+                        <button type="submit" class="pill" id="cp-submit">Update Password</button>
+                        <p id="cp-message" role="status"></p>
+                    </form>
+                </section>
+
+                <section class="card">
                     <h2>🚪 Log out</h2>
                     <p>Sign out and return to the homepage.</p>
                     <!-- A link for now. Real sign-out comes with authentication -->
-                    <a class="pill" href="index.html">Log Out</a>
+                    <a class="pill" id="logout-button" href="index.html">Log Out</a>
                 </section>
             </div>
         </main>
