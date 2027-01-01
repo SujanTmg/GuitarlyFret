@@ -1,3 +1,3 @@
 # GuitarlyFret
 
-https://guitarlyfrett.vercel.app/
+https://guitarlyffret.vercel.app/
