@@ -1,0 +1,19 @@
+/* Dark theme. Light is the normal styling, so it needs no rules here */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background: #141c15; color: #eef3df; }
+html[data-theme="dark"] .dashboard { --sage: #304a32; --pale-sage: #1d2b1f; --cream: #141c15; }
+
+html[data-theme="dark"] :is(.sidebar, .card, .stats li, .avatar, progress) { background: #223024; }
+html[data-theme="dark"] progress::-webkit-progress-bar { background: #223024; }
+html[data-theme="dark"] :is(.progress-card, .level.open) { background: #1d2b1f; border-color: #6f955a; }
+html[data-theme="dark"] :is(.lesson.locked, .level.locked, .soon) { background: #1b221c; border-color: #374238; }
+html[data-theme="dark"] :is(.locked .lesson-art, .locked .button, .level.locked .number) { background: #374238; color: #d3d8cc; }
+
+html[data-theme="dark"] :is(h1, h2, h3, .logo, .progress-card label, .tag, .complete, .pill) { color: #c5e29c; }
+html[data-theme="dark"] .logo span { color: var(--orange); }
+html[data-theme="dark"] :is(p, li, label, legend, .status, .badge, .hint, .soon, .locked .status, .sidebar nav a) { color: #eef3df; }
+html[data-theme="dark"] .sidebar [aria-current="page"] { background: #4f7a45; color: white; }
+html[data-theme="dark"] .open .badge { color: #1f241f; }
+html[data-theme="dark"] :is(input, select) { background: #141c15; color: #eef3df; }
+html[data-theme="dark"] .wave-footer p { color: #fdf4e6; }
+html[data-theme="dark"] a.avatar:hover { background: #304a32; }
