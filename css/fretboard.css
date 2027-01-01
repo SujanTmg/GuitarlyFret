@@ -1,0 +1,33 @@
+.game { display: flex; flex-direction: column; align-items: center; gap: 1rem; min-width: 0; }
+.scorebar { align-self: stretch; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.scorebar strong { font-size: 1.4rem; margin-left: 0.4rem; }
+.streak { padding: 0.3rem 1rem; border-radius: 999px; background: #fdecb5; color: #3b2a08; }
+.tool { padding: 0.6rem 1.2rem; border: 2px solid var(--mid-green); border-radius: 999px; background: var(--sage); color: var(--green); font: 900 1rem 'Nunito', sans-serif; cursor: pointer; }
+
+.audio-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem; }
+/* A checkbox restyled to look like a switch */
+.switch { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; cursor: pointer; }
+.switch input { appearance: none; position: relative; width: 50px; height: 28px; margin: 0; border-radius: 999px; background: #8a9184; cursor: pointer; transition: background 0.2s; }
+.switch input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: white; transition: transform 0.2s; }
+.switch input:checked { background: var(--mid-green); }
+.switch input:checked::before { transform: translateX(22px); }
+.switch input:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Small screens can swipe the fretboard sideways */
+.board-scroll { align-self: stretch; overflow-x: auto; }
+#fretboard { display: block; width: 100%; min-width: 700px; font: 700 15px 'Nunito', sans-serif; }
+
+#feedback { min-height: 3rem; width: 100%; padding: 0.7rem; border-radius: 14px; text-align: center; font-weight: 900; }
+#feedback.correct { background: #d6efc9; color: #1d5c1d; }
+#feedback.wrong { background: #fbd9d5; color: #94170c; }
+
+.notes { align-self: stretch; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.4rem; }
+.note { min-height: 52px; border: 2px solid var(--mid-green); border-radius: 14px; background: white; color: var(--green); font: 900 1.1rem 'Nunito', sans-serif; cursor: pointer; }
+.note:hover:enabled { background: var(--sage); }
+.note:disabled { cursor: default; }
+.note.correct { background: #2f7d32; color: white; }
+.note.wrong { background: #b3261e; border-color: #b3261e; color: white; }
+
+html[data-theme="dark"] .note:not(.correct, .wrong) { background: #141c15; color: #eef3df; }
+html[data-theme="dark"] .note:hover:enabled:not(.correct, .wrong) { background: #304a32; }
+html[data-theme="dark"] .tool { color: #c5e29c; }
