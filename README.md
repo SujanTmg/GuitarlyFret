@@ -1,9 +1,5 @@
 # 🎸 GuitarlyFret
 
-
-<<<<<<< HEAD
-https://guitarlyffret.vercel.app/
-=======
 A beginner-friendly guitar learning website designed to teach essential guitar skills and music theory through interactive lessons and gamified learning.
 
 
@@ -49,25 +45,30 @@ The goal of this project is to make learning guitar more accessible by combining
 
 ## 📸 Screenshots
 
+<div align="center">
+  <img src="https://github.com/SujanTmg/GuitarlyFret/raw/refs/heads/main/images/homep.png" alt="Home Page">
+   <h3>Home Page</h3>
+</div>
 
-### Home Page
-![image_alt](https://github.com/SujanTmg/GuitarlyFret/blob/main/images/homep.png?raw=true)
-
-
-### Dashboard
-![image_alt](https://github.com/SujanTmg/GuitarlyFret/blob/main/images/dashboard.png?raw=true)
-
+<div align="center">
+  <img src="https://github.com/SujanTmg/GuitarlyFret/blob/main/images/dashboard.png?raw=true" alt="Dashboard Page">
+   <h3>Dashboard Page</h3>
+</div>
 
 ### Lessons
 [Add screenshot here]
 
 
-### Fretboard
-![image_alt](https://github.com/SujanTmg/GuitarlyFret/blob/main/images/fretboard.png?raw=true)
+<div align="center">
+  <img src="https://github.com/SujanTmg/GuitarlyFret/blob/main/images/fretboard.png?raw=true" alt="Fretboard Page">
+   <h3>Fretboard Page</h3>
+</div>
 
 
-### Login / Sign Up
-![image_alt](https://github.com/SujanTmg/GuitarlyFret/blob/main/images/loginp.png?raw=true)
+<div align="center">
+  <img src="https://github.com/SujanTmg/GuitarlyFret/blob/main/images/loginp.png?raw=true" alt="Login Page">
+   <h3>Login / Sign Up Page</h3>
+</div>
 
 
 ## 📂 Project Structure
