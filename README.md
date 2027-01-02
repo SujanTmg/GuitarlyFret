@@ -161,7 +161,6 @@ GuitarlyFret/
 
 
 *Built as a personal Computer Science project to combine web development, music education, and interactive learning.*
->>>>>>> e17b171 (Working on readme)
 
 
 
